@@ -1,34 +1,64 @@
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  font-family: Georgia, serif;
+}
+
+/* Full-screen React Application */
 #root {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;
+  min-height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
 }
 
-main {
-  background: #f8fafc;
-  color: #1e293b;
-  padding: 30px;
-  border-radius: 15px;
-}
-
+/* Buttons */
 button {
-  background: #2563eb;
-  color: white;
   border: none;
   padding: 12px 18px;
-  margin: 10px;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
+  font: inherit;
 }
 
 button:hover {
-  background: #1d4ed8;
+  opacity: 0.9;
 }
 
+/* Inputs */
 input {
+  max-width: 100%;
   padding: 12px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 16px;
+}
+
+/* Responsive Images and Videos */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent horizontal overflow */
+#root,
+#root > * {
+  min-width: 0;
 }

@@ -1,5 +1,10 @@
-import { Routes, Route, Link } from "react-router";
+
+import { Routes, Route } from "react-router";
 import "./App.css";
+
+// Page imports
+import Home from "./pages/Home";
+import About from "./pages/AboutUs";
 import ProblemSolver from "./pages/ProblemSolver";
 import Practice from "./pages/Practice";
 import Auth from "./pages/Auth";
@@ -7,61 +12,38 @@ import MyProgress from "./pages/MyProgress";
 
 function App() {
   return (
-    <div>
-      <header>
-        <h1>Math Club Challenges</h1>
+    <Routes>
+      {/* Homepage */}
+      <Route path="/" element={<Home />} />
 
-        <nav>
-          <Link to="/">Home</Link>
-          {" | "}
-          <Link to="/practice">Practice</Link>
-          {" | "}
-          <Link to="/progress">My Progress</Link>
-          {" | "}
-          <Link to="/auth">Log In / Register</Link>
-        </nav>
-      </header>
+      {/* About Us */}
+      <Route path="/about" element={<About />} />
 
-      <Routes>
-        {/* Homepage */}
-        <Route
-          path="/"
-          element={
-            <main>
-              <h2>Welcome to Math Club!</h2>
-              <p>
-                Practice math problems, reveal hints,
-                and check your answers.
-              </p>
-            </main>
-          }
-        />
+      {/* Problems and Practice */}
+      <Route path="/practice" element={<Practice />} />
+      <Route
+        path="/problems/:problemId"
+        element={<ProblemSolver />}
+      />
 
-        {/* Practice page */}
-        <Route
-          path="/practice"
-          element={<Practice />}
-        />
+      {/* User Progress */}
+      <Route path="/progress" element={<MyProgress />} />
 
-        {/* Individual problem page */}
-        <Route
-          path="/problems/:problemId"
-          element={<ProblemSolver />}
-        />
+      {/* Account and Registration */}
+      <Route path="/auth" element={<Auth />} />
 
-        {/* Progress page */}
-        <Route
-          path="/progress"
-          element={<MyProgress />}
-        />
+      {/* Activities */}
+      <Route
+        path="/activities"
+        element={<h1>Activities</h1>}
+      />
 
-        {/* Account registration page */}
-        <Route
-          path="/auth"
-          element={<Auth />}
-        />
-      </Routes>
-    </div>
+      {/* Frequently Asked Questions */}
+      <Route
+        path="/faq"
+        element={<h1>Frequently Asked Questions</h1>}
+      />
+    </Routes>
   );
 }
 
